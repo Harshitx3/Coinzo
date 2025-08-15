@@ -1,0 +1,77 @@
+/* Responsive Styles */
+@media (max-width: 992px) {
+    .esports-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+    
+    .category-card {
+        width: calc(33.33% - 20px);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero .container {
+        flex-direction: column;
+    }
+    
+    .hero-content {
+        margin-bottom: 40px;
+        text-align: center;
+    }
+    
+    .esports-header h2 {
+        font-size: 32px;
+    }
+    
+    .tournament-tabs {
+        flex-wrap: wrap;
+    }
+    
+    .tournament-tab {
+        margin-bottom: 10px;
+    }
+    
+    .category-card {
+        width: calc(50% - 20px);
+    }
+    
+    .footer-content {
+        flex-direction: column;
+    }
+    
+    .promotional-carousel.half-size {
+        width: 80%;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h2 {
+        font-size: 28px;
+    }
+    
+    .esports-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .match-info {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .vs {
+        margin: 10px 0;
+    }
+    
+    .vs::before, .vs::after {
+        width: 40px;
+    }
+    
+    .match-meta {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .category-card {
+        width: 100%;
+    }
+}

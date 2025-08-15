@@ -1,0 +1,602 @@
+/* Shop Section Styles */
+.shop-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #0d1117 0%, #1a1f2b 100%);
+}
+
+.shop-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.shop-header h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, #1565C0, #0D47A1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.shop-header p {
+    color: #ccc;
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 18px;
+}
+
+.shop-categories {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.shop-category {
+    padding: 10px 20px;
+    margin: 0 10px 10px;
+    background-color: #1a1f2b;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid #333;
+}
+
+.shop-category:hover, .shop-category.active {
+    background-color: #1565C0;
+    border-color: #1565C0;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background-color: #1a1f2b;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.product-image {
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.1);
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-info h3 {
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.product-info p {
+    color: #ccc;
+    margin-bottom: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.product-price {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #FFD700;
+}
+
+.product-price i {
+    margin-right: 5px;
+}
+
+.btn-buy {
+    width: 100%;
+    background: linear-gradient(90deg, #1565C0, #0D47A1);
+    color: white;
+    font-weight: bold;
+    padding: 12px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-buy:hover {
+    background: linear-gradient(90deg, #0D47A1, #1565C0);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+.product-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    z-index: 1;
+}
+
+.badge-new {
+    background-color: #1565C0;
+    color: white;
+}
+
+.badge-sale {
+    background-color: #e53935;
+    color: white;
+}
+
+.badge-popular {
+    background-color: #FFD700;
+    color: #333;
+}
+
+/* Purchase Modal */
+.purchase-modal .modal-content {
+    max-width: 400px;
+}
+
+.purchase-details {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #333;
+}
+
+.purchase-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-right: 15px;
+}
+
+.purchase-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.purchase-info h3 {
+    margin-bottom: 5px;
+    font-size: 18px;
+}
+
+.purchase-price {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #FFD700;
+}
+
+.purchase-price i {
+    margin-right: 5px;
+}
+
+.purchase-confirmation {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.purchase-confirmation p {
+    margin-bottom: 10px;
+    color: #ccc;
+}
+
+.purchase-actions {
+    display: flex;
+    justify-content: space-between;
+}
+
+.purchase-actions button {
+    flex: 1;
+    margin: 0 5px;
+}
+
+.btn-cancel {
+    background-color: #333;
+}
+
+.btn-cancel:hover {
+    background-color: #444;
+}
+
+.purchase-success {
+    text-align: center;
+    display: none;
+}
+
+.purchase-success i {
+    font-size: 60px;
+    color: #4CAF50;
+    margin-bottom: 20px;
+}
+
+.purchase-success h3 {
+    margin-bottom: 15px;
+}
+
+.purchase-success p {
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+/* Admin controls for products */
+.product-admin-controls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 5px;
+    z-index: 10;
+}
+
+.admin-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.admin-btn.edit {
+    background-color: #4a90e2;
+    color: white;
+}
+
+.admin-btn.delete {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.admin-btn:hover {
+    transform: scale(1.1);
+}
+
+.product-card {
+    position: relative;
+}
+
+/* Edit product modal */
+.current-image {
+    width: 100%;
+    max-width: 200px;
+    margin-bottom: 10px;
+}
+
+.current-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+.image-preview {
+    width: 100%;
+    max-width: 200px;
+    margin-top: 10px;
+    display: none;
+}
+
+.image-preview img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+.edit-product-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Admin controls styling */
+#admin-controls {
+    margin: 20px 0;
+    padding: 15px;
+    background-color: #1a1f2b;
+    border-radius: 5px;
+    border: 1px solid #333;
+}
+
+#admin-controls.hidden {
+    display: none;
+}
+
+.admin-controls {
+    display: flex;
+    justify-content: flex-end;
+}
+
+#add-product-btn {
+    padding: 8px 16px;
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#add-product-btn:hover {
+    background-color: #3a7bc8;
+}
+
+/* File input and image preview styling */
+input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background-color: #1a1f2b;
+    border: 1px solid #333;
+    border-radius: 4px;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    background-color: #0d1117;
+    border: 1px solid #333;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 14px;
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* File input specific styling */
+input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background-color: #0d1117;
+    border: 1px solid #333;
+    border-radius: 4px;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* Custom file input styling */
+.file-input-container {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.file-input-label {
+    display: block;
+    padding: 10px;
+    background-color: #1565C0;
+    color: white;
+    text-align: center;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.file-input-label:hover {
+    background-color: #0D47A1;
+}
+
+#image-preview, .edit-image-preview {
+    margin-top: 15px;
+    max-width: 100%;
+    border-radius: 5px;
+    overflow: hidden;
+    background-color: #0d1117;
+    padding: 10px;
+    border: 1px dashed #333;
+    min-height: 100px;
+}
+
+#image-preview img, .edit-image-preview img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.form-actions {
+    margin-top: 25px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.form-actions button {
+    padding: 10px 20px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.form-actions button[type="submit"] {
+    background-color: #4a90e2;
+    color: white;
+}
+
+.form-actions button[type="submit"]:hover {
+    background-color: #3a7bc8;
+}
+
+/* Add product modal title styling */
+.modal-content h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #fff;
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+}
+
+/* Modal styling improvements */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    display: none;
+    overflow-y: auto;
+}
+
+.modal-content {
+    position: relative;
+    background-color: #1a1f2b;
+    margin: 5% auto;
+    padding: 25px;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 10px;
+    color: #fff;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #4a90e2;
+}
+
+/* Form styling */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    background-color: #0d1117;
+    border: 1px solid #333;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 16px;
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* File input styling */
+input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #0d1117;
+    border: 1px solid #333;
+    border-radius: 4px;
+    color: #fff;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.image-preview {
+    width: 100%;
+    min-height: 100px;
+    margin-top: 10px;
+    background-color: #0d1117;
+    border: 1px dashed #333;
+    border-radius: 4px;
+    padding: 10px;
+    display: none;
+}
+
+.image-preview img {
+    max-width: 100%;
+    max-height: 200px;
+    display: block;
+    margin: 0 auto;
+}
+
+.form-actions {
+    margin-top: 25px;
+    text-align: right;
+}
+
+.form-actions button {
+    padding: 12px 24px;
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.form-actions button:hover {
+    background-color: #3a7bc8;
+}

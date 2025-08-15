@@ -1,0 +1,165 @@
+/* Games Page Specific Styles */
+.games-hero {
+    padding: 60px 0 30px;
+    background: linear-gradient(135deg, #1a1f2b 0%, #0a0e17 100%);
+    text-align: center;
+}
+
+.games-hero h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.games-hero p {
+    font-size: 18px;
+    color: #ccc;
+    margin-bottom: 30px;
+}
+
+.category-filter {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    margin: 5px;
+    background-color: #1a1f2b;
+    border: 1px solid #333;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    background-color: #333;
+}
+
+.filter-btn.active {
+    background-color: #4CAF50;
+    border-color: #4CAF50;
+}
+
+.games-grid-section {
+    padding: 30px 0 60px;
+    background-color: #0a0e17;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.game-card {
+    background-color: #1a1f2b;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.game-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.game-image {
+    position: relative;
+    overflow: hidden;
+    height: 180px;
+}
+
+.game-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.game-card:hover .game-image img {
+    transform: scale(1.1);
+}
+
+.game-category {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(76, 175, 80, 0.8);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.game-info {
+    padding: 20px;
+}
+
+.game-info h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.game-info p {
+    color: #ccc;
+    margin-bottom: 15px;
+    height: 60px;
+    overflow: hidden;
+}
+
+.game-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.game-meta .min-coins {
+    color: #FFD700;
+}
+
+.btn-play {
+    width: 100%;
+    background-color: #4CAF50;
+    padding: 12px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.loading {
+    text-align: center;
+    padding: 50px;
+    font-size: 18px;
+    color: #ccc;
+    grid-column: 1 / -1;
+}
+
+.no-games {
+    text-align: center;
+    padding: 50px;
+    font-size: 18px;
+    color: #ccc;
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 768px) {
+    .games-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .filter-btn {
+        font-size: 14px;
+        padding: 8px 15px;
+    }
+}

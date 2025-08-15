@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Your Bet - Coinzo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="betting-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="betting-page">
+    <div class="betting-container">
+        <div class="betting-header">
+            <h1>Join Contest</h1>
+            <div class="game-info">
+                <img id="game-image" src="" alt="Game Image">
+                <div class="game-details">
+                    <h2 id="game-title">Game Title</h2>
+                    <p id="game-description">Game description will appear here</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="betting-content">
+            <div class="balance-info">
+                <div class="current-balance">
+                    <span>Your Balance</span>
+                    <h3><i class="fas fa-coins"></i> <span id="user-balance">1000</span></h3>
+                </div>
+            </div>
+
+            <div class="bet-selection">
+                <h3>Select  Amount</h3>
+                <div class="bet-options">
+                    <button class="bet-option-btn" data-amount="10">10 <i class="fas fa-coins"></i></button>
+                    <button class="bet-option-btn" data-amount="50">50 <i class="fas fa-coins"></i></button>
+                    <button class="bet-option-btn" data-amount="100">100 <i class="fas fa-coins"></i></button>
+                    <button class="bet-option-btn" data-amount="500">500 <i class="fas fa-coins"></i></button>
+                </div>
+                
+                <div class="custom-bet">
+                    <label for="bet-amount">Custom amount:</label>
+                    <div class="custom-bet-input">
+                        <input type="number" id="bet-amount" min="10" value="10">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="potential-winnings">
+                <h3>Potential Winnings</h3>
+                <div class="winnings-display">
+                    <div class="winnings-amount">
+                        <span id="potential-win-amount">20</span>
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="multiplier">
+                        <span>2x Multiplier</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="betting-actions">
+                <button id="confirm-bet-btn" class="btn btn-primary">  Play</button>
+                <button id="cancel-bet-btn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const gameName = urlParams.get('game');
+            const gameImg = urlParams.get('img');
+            
+            // Set game details
+            document.getElementById('game-title').textContent = gameName || 'Game Title';
+            if (gameImg) {
+                document.getElementById('game-image').src = gameImg;
+            }
+            
+            // Set game descriptions based on game name
+            const gameDescriptions = {
+                'Ludo': 'Classic board game of strategy and luck. Roll the dice and race your pieces to the finish.',
+                'Snake & Ladder': 'Race to the finish while avoiding the snakes and climbing the ladders.',
+                'Pool': 'Virtual 8-ball pool with realistic physics. Pot all your balls before your opponent.',
+                'Carrom': 'Strike and pocket the coins in this tabletop game of skill and precision.'
+            };
+            
+            document.getElementById('game-description').textContent = 
+                gameDescriptions[gameName] || 'Exciting game with great rewards!';
+            
+            // Get user balance from localStorage
+            const currentUser = JSON.parse(localStorage.getItem('currentUser')) || {coins: 1000};
+            document.getElementById('user-balance').textContent = currentUser.coins;
+            
+            // Bet option buttons
+            const betOptionBtns = document.querySelectorAll('.bet-option-btn');
+            const betAmountInput = document.getElementById('bet-amount');
+            const potentialWinAmount = document.getElementById('potential-win-amount');
+            
+            betOptionBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove selected class from all buttons
+                    betOptionBtns.forEach(b => b.classList.remove('selected'));
+                    // Add selected class to clicked button
+                    this.classList.add('selected');
+                    
+                    const amount = parseInt(this.getAttribute('data-amount'));
+                    betAmountInput.value = amount;
+                    updatePotentialWinnings(amount);
+                });
+            });
+            
+            // Update potential winnings when custom bet amount changes
+            betAmountInput.addEventListener('input', function() {
+                const amount = parseInt(this.value);
+                if (!isNaN(amount)) {
+                    updatePotentialWinnings(amount);
+                }
+            });
+            
+            // Function to update potential winnings display
+            function updatePotentialWinnings(betAmount) {
+                // Simple 2x multiplier for now
+                potentialWinAmount.textContent = betAmount * 2;
+            }
+            
+            // Initial update of potential winnings
+            updatePotentialWinnings(parseInt(betAmountInput.value));
+            
+            // Confirm bet button
+            document.getElementById('confirm-bet-btn').addEventListener('click', function() {
+                const betAmount = parseInt(betAmountInput.value);
+                const userBalance = parseInt(document.getElementById('user-balance').textContent);
+                
+                // Validate bet amount
+                if (isNaN(betAmount) || betAmount <= 0) {
+                    alert('Please enter a valid bet amount');
+                    return;
+                }
+                
+                if (betAmount > userBalance) {
+                    alert('You don\'t have enough coins for this bet');
+                    return;
+                }
+                
+                // Store bet amount in localStorage
+                localStorage.setItem('currentBet', betAmount);
+                
+                // Redirect to the game page with bet information
+                let gameUrl = '';
+                switch(gameName) {
+                    case 'Ludo':
+                        gameUrl = 'https://poki.com/en/g/ludo-multiplayer';
+                        break;
+                    case 'Snake & Ladder':
+                        gameUrl = 'https://poki.com/en/g/snakes-and-ladders';
+                        break;
+                    case 'Pool':
+                        gameUrl = 'https://poki.com/en/g/9-ball-pool';
+                        break;
+                    case 'Carrom':
+                        gameUrl = 'https://poki.com/en/g/carrom-rush';
+                        break;
+                    default:
+                        gameUrl = 'https://poki.com';
+                }
+                
+                // Deduct bet amount from user's coins
+                currentUser.coins -= betAmount;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                // Update users array in localStorage
+                const users = JSON.parse(localStorage.getItem('users')) || [];
+                const userIndex = users.findIndex(user => user.username === currentUser.username);
+                if (userIndex !== -1) {
+                    users[userIndex].coins = currentUser.coins;
+                    localStorage.setItem('users', JSON.stringify(users));
+                }
+                
+                // Redirect to game
+                window.location.href = `game-play.html?game=${encodeURIComponent(gameName)}&bet=${betAmount}&url=${encodeURIComponent(gameUrl)}`;
+            });
+            
+            // Cancel bet button
+            document.getElementById('cancel-bet-btn').addEventListener('click', function() {
+                // Go back to games page
+                window.location.href = 'games.html';
+            });
+        });
+    </script>
+</body>
+</html>

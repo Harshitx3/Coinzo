@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pool Game - Coinzo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Coinzo</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="games.html" class="active">Games</a></li>
+                    <li><a href="live-games.html">Live Games</a></li>
+                    <li><a href="esports.html">Esports</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <div id="user-info" class="hidden">
+                    <span id="username-display"></span>
+                    <span id="coins-display"><i class="fas fa-coins"></i> <span id="coins-amount">1000</span></span>
+                </div>
+                <button id="login-btn" class="btn">Login</button>
+                <button id="register-btn" class="btn btn-primary">Registration</button>
+                <button id="logout-btn" class="btn hidden">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="game-section">
+        <div class="container">
+            <h2 class="section-title">Pool Game</h2>
+            
+            <div class="betting-container">
+                <div class="game-stakes">
+                    <div class="stake-option active" data-min="10" data-max="50">
+                        <h4>Low Stakes</h4>
+                        <p>10-50 coins</p>
+                    </div>
+                    <div class="stake-option" data-min="50" data-max="200">
+                        <h4>Medium</h4>
+                        <p>50-200 coins</p>
+                    </div>
+                    <div class="stake-option" data-min="200" data-max="1000">
+                        <h4>High Roller</h4>
+                        <p>200-1000 coins</p>
+                    </div>
+                </div>
+                
+                <div class="bet-amount">
+                    <label>Your Bet:</label>
+                    <input type="number" id="bet-input" min="10" max="1000" value="50">
+                </div>
+                
+                <div class="bet-chips">
+                    <div class="chip chip-10" data-value="10">10</div>
+                    <div class="chip chip-50" data-value="50">50</div>
+                    <div class="chip chip-100" data-value="100">100</div>
+                    <div class="chip chip-500" data-value="500">500</div>
+                </div>
+                
+                <div class="bet-actions">
+                    <button class="btn-clear" id="clear-bet">Clear</button>
+                    <button class="btn-bet" id="place-bet">Place Bet</button>
+                </div>
+                
+                <div class="total-pot">
+                    <h3>Total Pot</h3>
+                    <div class="pot-amount" id="pot-amount">0 coins</div>
+                </div>
+            </div>
+            
+            <div class="pool-game-container">
+                <div class="pool-score">
+                    <div class="player-score">
+                        <h3>You</h3>
+                        <p>Balls Pocketed: <span id="player-balls">0</span></p>
+                    </div>
+                    <div class="player-score">
+                        <h3>Opponent</h3>
+                        <p>Balls Pocketed: <span id="opponent-balls">0</span></p>
+                    </div>
+                </div>
+                
+                <div class="cue-power">
+                    <div class="power-bar" id="power-bar"></div>
+                </div>
+                
+                <div class="pool-table" id="pool-table">
+                    <!-- Pool game will be rendered here using JavaScript -->
+                </div>
+                
+                <div class="pool-controls">
+                    <button id="reset-game" class="btn">Reset Game</button>
+                    <button id="start-game" class="btn btn-primary">Start Game</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>GameZone</h2>
+                    <p>The ultimate gaming experience</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#games">Games</a></li>
+                        <li><a href="#casino">Casino</a></li>
+                        <li><a href="#live-games">Live Games</a></li>
+                        <li><a href="#poker">Poker</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p>Email: support@gamezone.com</p>
+                    <p>Phone: +1 123 456 7890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 GameZone. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="pool-game.js"></script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ludo - GameZone</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .game-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .game-title {
+            font-size: 32px;
+            color: #4CAF50;
+        }
+        
+        .player-stats {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background-color: #1a1f2b;
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+        
+        .coins-display {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 18px;
+        }
+        
+        .coins-display i {
+            color: gold;
+        }
+        
+        .ludo-board-container {
+            background-color: #1a1f2b;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .betting-interface {
+            text-align: center;
+            padding: 20px;
+            background-color: #1a1f2b;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .bet-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        #bet-amount {
+            font-size: 24px;
+            font-weight: bold;
+            min-width: 60px;
+        }
+        
+        .bet-info {
+            font-size: 14px;
+            color: #ccc;
+        }
+        
+        .ludo-board {
+            display: grid;
+            grid-template-columns: repeat(15, 1fr);
+            grid-template-rows: repeat(15, 1fr);
+            width: 600px;
+            height: 600px;
+            margin: 0 auto;
+            background-color: #f0f0f0;
+            border: 2px solid #333;
+        }
+        
+        .ludo-cell {
+            border: 1px solid #ddd;
+            position: relative;
+        }
+        
+        .home-red { background-color: rgba(255, 0, 0, 0.3); }
+        .home-green { background-color: rgba(0, 128, 0, 0.3); }
+        .home-yellow { background-color: rgba(255, 255, 0, 0.3); }
+        .home-blue { background-color: rgba(0, 0, 255, 0.3); }
+        
+        .safe-cell { background-color: #ddd; }
+        .path-cell { background-color: #eee; }
+        
+        .pawn {
+            width: 80%;
+            height: 80%;
+            border-radius: 50%;
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            cursor: pointer;
+        }
+        
+        .pawn-red { background-color: red; }
+        .pawn-green { background-color: green; }
+        .pawn-yellow { background-color: yellow; }
+        .pawn-blue { background-color: blue; }
+        
+        .game-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .dice {
+            width: 60px;
+            height: 60px;
+            background-color: white;
+            border: 2px solid #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 0 auto;
+        }
+        
+        .game-status {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 18px;
+            color: #fff;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #fff;
+            text-decoration: none;
+        }
+        
+        .back-button:hover {
+            color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>GameZone</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="games.html" class="active">Games</a></li>
+                    <li><a href="live-games.html">Live Games</a></li>
+                    <li><a href="esports.html">Esports</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <div id="user-info" class="hidden">
+                    <span id="username-display"></span>
+                    <span id="coins-display"><i class="fas fa-coins"></i> <span id="coins-amount">1000</span></span>
+                </div>
+                <button id="login-btn" class="btn">Login</button>
+                <button id="register-btn" class="btn btn-primary">Register</button>
+                <button id="logout-btn" class="btn hidden">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <a href="games.html" class="back-button">
+        <i class="fas fa-arrow-left"></i> Back to Games
+    </a>
+
+    <div class="game-container">
+        <div class="game-header">
+            <h1 class="game-title">Ludo</h1>
+            <div class="player-stats">
+                <div id="player-name">Player: <span id="player-username">Guest</span></div>
+                <div class="coins-display">
+                    <i class="fas fa-coins"></i>
+                    <span id="player-coins">1000</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="betting-interface">
+            <h3>Place Your Bet</h3>
+            <p>Your coins: <span id="available-coins">1000</span></p>
+            <div class="bet-controls">
+                <button id="decrease-bet" class="btn">-</button>
+                <span id="bet-amount">50</span>
+                <button id="increase-bet" class="btn">+</button>
+            </div>
+            <p class="bet-info">Min bet: 50 coins | Max bet: 500 coins</p>
+            <button id="place-bet-btn" class="btn btn-primary">Place Bet & Start Game</button>
+        </div>
+
+        <div id="ludo-board-container" class="ludo-board-container hidden">
+            <div class="ludo-board" id="ludo-board">
+                <!-- Board will be generated by JavaScript -->
+            </div>
+            
+            <div class="game-controls">
+                <div class="dice" id="dice">
+                    <div class="dice-value">Roll</div>
+                </div>
+            </div>
+            
+            <div class="game-status">
+                <p id="status-message">Place your bet and start the game!</p>
+            </div>
+            
+            <div class="action-buttons">
+                <button id="roll-dice-btn" class="btn btn-primary hidden">Roll Dice</button>
+                <button id="end-game-btn" class="btn hidden">End Game</button>
+                <button id="play-again-btn" class="btn btn-primary hidden">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modals -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <p class="form-switch">Don't have an account? <a href="#" id="switch-to-register">Register</a></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Register</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-username">Username</label>
+                    <input type="text" id="register-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm-password">Confirm Password</label>
+                    <input type="password" id="register-confirm-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Register</button>
+                <p class="form-switch">Already have an account? <a href="#" id="switch-to-login">Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>GameZone</h2>
+                    <p>The ultimate gaming experience</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="games.html">Games</a></li>
+                        <li><a href="live-games.html">Live Games</a></li>
+                        <li><a href="esports.html">Esports</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p>Email: support@gamezone.com</p>
+                    <p>Phone: +1 123 456 7890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 GameZone. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script src="ludo-game.js"></script>
+</body>
+</html>

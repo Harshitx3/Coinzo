@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coinzo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="promo-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Coinzo</h1>
+            </div>
+            <!-- In the navigation section, update the Games link -->
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="games.html">Games</a></li>
+                    <li><a href="live-games.html">Live Games</a></li>
+                    <li><a href="esports.html">Esports</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <!-- Removing the duplicate footer links section from header -->
+            <div class="user-actions">
+                <div id="user-info" class="hidden">
+                    <span id="username-display"></span>
+                    <span id="coins-display"><i class="fas fa-coins"></i> <span id="coins-amount">1000</span></span>
+                </div>
+                <button id="login-btn" class="btn">Login</button>
+                <button id="register-btn" class="btn btn-primary">Registration</button>
+                <button id="logout-btn" class="btn hidden">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Exciting world of gaming at GameZone – fun, rewarding and fast</h2>
+                <p>Start with 1000 free coins and play your favorite games!</p>
+                <button id="play-now-btn" class="btn btn-primary" onclick="window.location.href='games.html'">Play Now</button>
+            </div>
+            
+            <!-- Enhanced promotional carousel -->
+            <div class="promotional-carousel">
+                <div class="carousel-arrow prev">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                
+                <div class="promo-container">
+                    <div class="promo-banner blue-banner">
+                        <div class="promo-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden;">
+                            <img src="shopp.png" alt="Shop Promo" onerror="this.src='https://via.placeholder.com/400x300?text=Shop'" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div class="promo-content" style="position: relative; z-index: 2; background: linear-gradient(90deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 100%); height: 100%; padding: 2rem; color: white;">
+                            <h3>Coinzo Shop</h3>
+                            <p>Spend your coins on exclusive items and unlock premium rewards!</p>
+                            <button class="btn btn-promo" onclick="window.location.href='shop.html'">Shop Now</button>
+                        </div>
+                    </div>
+                    
+                    
+                   
+                </div>
+                <div class="carousel-dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Games Section -->
+            <section class="featured-games">
+                <div class="container">
+                    <h2>Featured Games</h2>
+                    <div class="games-grid">
+                        <!-- Ludo Game -->
+                        <div class="game-card">
+                            <div class="game-image">
+                                <img src="loduuu.png" alt="Ludo">
+                                <div class="game-category">Board Game</div>
+                            </div>
+                            <div class="game-info">
+                                <h3>Ludo</h3>
+                                <div class="game-meta">
+                                    <span><i class="fas fa-users"></i> 2-4 Players</span>
+                                    <span><i class="fas fa-star"></i> 4.8</span>
+                                </div>
+                                <button class="btn btn-play" onclick="window.location.href='betting.html?game=Ludo&img=loduuu.png'">Play Now</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Snake and Ladder Game -->
+                        <div class="game-card">
+                            <div class="game-image">
+                                <img src="766.png" alt="Snake and Ladder">
+                                <div class="game-category">Board Game</div>
+                            </div>
+                            <div class="game-info">
+                                <h3>Snake & Ladder</h3>
+                                <div class="game-meta">
+                                    <span><i class="fas fa-users"></i> 2-4 Players</span>
+                                    <span><i class="fas fa-star"></i> 4.6</span>
+                                </div>
+                                <button class="btn btn-play" onclick="window.location.href='betting.html?game=Snake%20%26%20Ladder&img=766.png'">Play Now</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Pool Game -->
+                        <div class="game-card">
+                            <div class="game-image">
+                                <img src="1234567890.png" alt="Pool">
+                                <div class="game-category">Sports</div>
+                            </div>
+                            <div class="game-info">
+                                <h3>Pool</h3>
+                                <div class="game-meta">
+                                    <span><i class="fas fa-users"></i> 1-2 Players</span>
+                                    <span><i class="fas fa-star"></i> 4.9</span>
+                                </div>
+                                <button class="btn btn-play" onclick="window.location.href='betting.html?game=Pool&img=1234567890.png'">Play Now</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Carrom Game -->
+                        <div class="game-card">
+                            <div class="game-image">
+                                <img src="carrommm.png" alt="Carrom">
+                                <div class="game-category">Board Game</div>
+                            </div>
+                            <div class="game-info">
+                                <h3>Carrom</h3>
+                                <div class="game-meta">
+                                    <span><i class="fas fa-users"></i> 1-4 Players</span>
+                                    <span><i class="fas fa-star"></i> 4.7</span>
+                                </div>
+                                <button class="btn btn-play" onclick="window.location.href='betting.html?game=Carrom&img=carrommm.png'">Play Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="view-all">
+                        <a href="games.html" class="btn">View All Games</a>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Earn Coins Section -->
+            <section class="earn-coins">
+                <div class="container">
+                    <h2>Earn Free Coins</h2>
+                    <div class="ad-container">
+                        <div class="ad-card">
+                            <div class="ad-image">
+                                <img src="ad-placeholder.png" alt="Watch Ad">
+                                <span class="reward-badge">+50 Coins</span>
+                            </div>
+                            <div class="ad-info">
+                                <h3>Watch Video Ad</h3>
+                                <p>Watch a 30-second video to earn coins</p>
+                                <button class="btn btn-watch" onclick="window.location.href='watch-ad.html'">Watch Now</button>
+                            </div>
+                        </div>
+                        
+                        <div class="ad-card">
+                            <div class="ad-image">
+                                <img src="survey-placeholder.png" alt="Complete Survey">
+                                <span class="reward-badge">+100 Coins</span>
+                            </div>
+                            <div class="ad-info">
+                                <h3>Complete Survey</h3>
+                                <p>Take a quick survey to earn more coins</p>
+                                <button class="btn btn-watch" onclick="window.location.href='survey.html'">Start Survey</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Game Modal -->
+    <div id="game-modal" class="modal">
+        <div class="modal-content game-modal-content">
+            <span class="close">&times;</span>
+            <h2 id="game-title">Game Title</h2>
+            <div id="game-container"></div>
+            <div id="game-controls">
+                <button id="start-game" class="btn btn-primary">Start Game</button>
+                <div id="game-score" class="hidden">
+                    <p>Score: <span id="score-value">0</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>GameZone</h2>
+                    <p>The ultimate gaming experience</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#games">Games</a></li>
+                       
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p>Email: support@gamezone.com</p>
+                    <p>Phone: +91 8318939058</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GameZone. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+    <script src="userAuth.js"></script>
+    <script src="ad-rewards.js"></script>
+</body>
+</html>

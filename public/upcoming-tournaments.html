@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upcoming Tournaments - Coinzo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Coinzo</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="games.html">Games</a></li>
+                    <li><a href="live-games.html">Live Games</a></li>
+                    <li><a href="esports.html">Esports</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <div id="user-info" class="hidden">
+                    <span id="username-display"></span>
+                    <span id="coins-display"><i class="fas fa-coins"></i> <span id="coins-amount">1000</span></span>
+                </div>
+                <button id="login-btn" class="btn">Login</button>
+                <button id="register-btn" class="btn btn-primary">Registration</button>
+                <button id="logout-btn" class="btn hidden">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h2>Upcoming Tournaments</h2>
+            <p>Register for upcoming tournaments and prepare for battle!</p>
+        </div>
+    </section>
+
+    <section class="tournament-sections">
+        <div class="container">
+            <div class="tournament-tabs">
+                <a href="active-tournaments.html" class="tab-btn">Active Tournaments</a>
+                <a href="upcoming-tournaments.html" class="tab-btn active">Upcoming Tournaments</a>
+            </div>
+            
+            <div class="tournament-content">
+                <div id="upcoming-tournaments" class="tab-content active">
+                    <div id="tournament-list" class="tournament-list">
+                        <!-- Tournaments will be loaded dynamically -->
+                        <div class="empty-state hidden" id="no-tournaments">
+                            <i class="fas fa-calendar-alt"></i>
+                            <h3>No Upcoming Tournaments</h3>
+                            <p>There are no upcoming tournaments scheduled at the moment.</p>
+                            <a href="esports.html" class="btn btn-primary">Create Tournament</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>GameZone</h2>
+                    <p>The ultimate gaming experience</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="games.html">Games</a></li>
+                        <li><a href="esports.html">Esports</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p>Email: support@gamezone.com</p>
+                    <p>Phone: +91 8318939058</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GameZone. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="common.js"></script>
+    <script src="auth.js"></script>
+    <script src="tournaments.js"></script>
+</body>
+</html>

@@ -1,0 +1,585 @@
+/* Esports Section Styling */
+.esports-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #0a0e17 0%, #141824 100%);
+}
+
+/* Esports Header */
+.esports-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.esports-header h2 {
+    font-size: 36px;
+    color: #fff;
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+.esports-header h2:after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #ff4d4d, #f9cb28);
+}
+
+.esports-header p {
+    color: #ccc;
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Tournaments Grid */
+.tournaments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.tournament-card {
+    background: rgba(30, 40, 60, 0.8);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.tournament-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.tournament-image {
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+}
+
+.tournament-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.tournament-card:hover .tournament-image img {
+    transform: scale(1.1);
+}
+
+.tournament-game {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tournament-prize {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: linear-gradient(135deg, #ff4d4d, #f9cb28);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tournament-info {
+    padding: 20px;
+}
+
+.tournament-info h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.tournament-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    color: #ccc;
+    font-size: 14px;
+}
+
+.tournament-date, .tournament-slots {
+    display: flex;
+    align-items: center;
+}
+
+.tournament-date i, .tournament-slots i {
+    margin-right: 5px;
+    color: #ff4d4d;
+}
+
+.tournament-description {
+    color: #ccc;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.btn-register {
+    background: linear-gradient(135deg, #ff4d4d, #f9cb28);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 100%;
+    text-align: center;
+}
+
+.btn-register:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 77, 77, 0.4);
+}
+
+/* Featured Teams */
+.teams-section {
+    margin-top: 80px;
+}
+
+.teams-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.team-card {
+    background: rgba(30, 40, 60, 0.8);
+    border-radius: 15px;
+    overflow: hidden;
+    width: 220px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.team-logo {
+    padding: 20px;
+    background: rgba(20, 30, 50, 0.5);
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.team-logo img {
+    max-width: 100px;
+    max-height: 80px;
+    transition: transform 0.3s ease;
+}
+
+.team-card:hover .team-logo img {
+    transform: scale(1.1);
+}
+
+.team-info {
+    padding: 15px;
+}
+
+.team-info h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+.team-game {
+    color: #ccc;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.team-social {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.team-social a {
+    color: #ccc;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+.team-social a:hover {
+    color: #ff4d4d;
+}
+
+/* Live Matches */
+.live-matches {
+    margin-top: 80px;
+}
+
+.matches-container {
+    background: rgba(30, 40, 60, 0.8);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.match-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background 0.3s ease;
+}
+
+.match-item:last-child {
+    border-bottom: none;
+}
+
+.match-item:hover {
+    background: rgba(40, 50, 70, 0.5);
+}
+
+.match-teams {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+}
+
+.team {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.team img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.team-name {
+    font-weight: 600;
+    color: #fff;
+}
+
+.match-vs {
+    font-size: 14px;
+    color: #ff4d4d;
+    margin: 0 10px;
+}
+
+.match-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.match-time {
+    color: #ccc;
+    font-size: 14px;
+}
+
+.match-game {
+    background: rgba(0, 0, 0, 0.3);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.btn-watch {
+    background: linear-gradient(135deg, #ff4d4d, #f9cb28);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-watch:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 77, 77, 0.4);
+}
+
+.live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #ff4d4d;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #ff4d4d;
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.8;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0.8);
+        opacity: 0.8;
+    }
+}
+
+/* Tournament Tabs */
+.tournament-sections {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #0a0e17 0%, #141824 100%);
+}
+
+.tournament-tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    color: #ccc;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 15px 30px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.tab-btn:after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #ff4d4d, #f9cb28);
+    transition: width 0.3s ease;
+}
+
+.tab-btn.active {
+    color: #fff;
+}
+
+.tab-btn.active:after {
+    width: 100%;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Tournament Cards */
+.tournament-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+}
+
+.tournament-card {
+    background: rgba(30, 40, 60, 0.8);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.tournament-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.tournament-header {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tournament-header img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    margin-right: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 5px;
+    border-radius: 8px;
+}
+
+.tournament-info {
+    flex: 1;
+}
+
+.tournament-info h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+.tournament-info p {
+    color: #ccc;
+    font-size: 14px;
+}
+
+.tournament-prize {
+    background: linear-gradient(135deg, #ff4d4d, #f9cb28);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.tournament-details {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.detail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.detail i {
+    font-size: 18px;
+    color: #ff4d4d;
+    margin-bottom: 5px;
+}
+
+.detail span {
+    color: #ccc;
+    font-size: 13px;
+}
+
+.tournament-actions {
+    padding: 0 20px 20px;
+    text-align: center;
+}
+
+.tournament-actions .btn {
+    width: 100%;
+}
+
+/* Live Tournament Indicator */
+.tournament-status {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    z-index: 1;
+}
+
+.tournament-status.live {
+    background: rgba(255, 0, 0, 0.7);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #fff;
+    border-radius: 50%;
+    margin-right: 5px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.8;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0.8);
+        opacity: 0.8;
+    }
+}
+
+/* Featured Tournament */
+.tournament-card.featured {
+    border: 2px solid #f9cb28;
+}
+
+.tournament-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: linear-gradient(135deg, #ff4d4d, #f9cb28);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 1;
+}
+
+/* Highlight for newly added tournaments */
+@keyframes highlightNew {
+    0% { background-color: rgba(255, 215, 0, 0.3); }
+    50% { background-color: rgba(255, 215, 0, 0.1); }
+    100% { background-color: rgba(255, 215, 0, 0.3); }
+}
+
+.tournament-card.highlight-new {
+    animation: highlightNew 1s ease-in-out infinite;
+    border: 2px solid #ffd700;
+}

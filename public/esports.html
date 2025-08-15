@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esports - Coinzo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Coinzo</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="games.html">Games</a></li>
+                    <li><a href="live-games.html">Live Games</a></li>
+                    <li><a href="esports.html" class="active">Esports</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <div id="user-info" class="hidden">
+                    <span id="username-display"></span>
+                    <span id="coins-display"><i class="fas fa-coins"></i> <span id="coins-amount">1000</span></span>
+                </div>
+                <button id="login-btn" class="btn">Login</button>
+                <button id="register-btn" class="btn btn-primary">Registration</button>
+                <button id="logout-btn" class="btn hidden">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="esports-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Compete in Esports Tournaments</h2>
+                <p>Create or join room matches for PUBG and Free Fire. Win coins and climb the leaderboards!</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="esports-games">
+        <div class="container">
+            <h2 class="section-title">Featured Esports Games</h2>
+            <div class="games-grid">
+                <div class="game-card">
+                    <div class="game-image" onclick="showMatchOptions('pubg')">
+                        <img src="bgmi.jpg" alt="PUBG Mobile" onerror="this.src='https://via.placeholder.com/400x200?text=PUBG+Mobile'">
+                    </div>
+                   
+                </div>
+                
+                <div class="game-card">
+                    <div class="game-image" onclick="showMatchOptions('freefire')">
+                        <img src="ff tournament.png" alt="Free Fire" onerror="this.src='https://via.placeholder.com/400x200?text=Free+Fire'">
+                    </div>
+                   
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <!-- Replace the tournament-sections with a link to the active tournaments page -->
+    <section class="tournament-sections">
+        <div class="container">
+            <div class="tournament-tabs">
+                <a href="active-tournaments.html" class="tab-btn">Active Tournaments</a>
+                <a href="upcoming-tournaments.html" class="tab-btn">Upcoming Tournaments</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="create-match">
+        <div class="container">
+            <h2 class="section-title">Create Custom Room Match</h2>
+            <div class="create-match-container">
+                <form id="create-match-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="game-select">Select Game</label>
+                            <select id="game-select" required>
+                                <option value="">Select a game</option>
+                                <option value="pubg">PUBG Mobile</option>
+                                <option value="freefire">Free Fire</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="match-type">Match Type</label>
+                            <select id="match-type" required>
+                                <option value="">Select match type</option>
+                                <option value="solo">Solo</option>
+                                <option value="duo">Duo</option>
+                                <option value="squad">Squad</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="map-select">Map</label>
+                            <select id="map-select" required>
+                                <option value="">Select a map</option>
+                                <!-- PUBG Maps -->
+                                <option value="erangel" class="pubg-map">Erangel</option>
+                                <option value="miramar" class="pubg-map">Miramar</option>
+                                <option value="sanhok" class="pubg-map">Sanhok</option>
+                                <option value="vikendi" class="pubg-map">Vikendi</option>
+                                <!-- Free Fire Maps -->
+                                <option value="bermuda" class="ff-map">Bermuda</option>
+                                <option value="kalahari" class="ff-map">Kalahari</option>
+                                <option value="purgatory" class="ff-map">Purgatory</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="perspective">Perspective</label>
+                            <select id="perspective" required>
+                                <option value="">Select perspective</option>
+                                <option value="tpp">TPP (Third Person)</option>
+                                <option value="fpp">FPP (First Person)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="entry-fee">Entry Fee (coins)</label>
+                            <input type="number" id="entry-fee" min="0" max="1000" value="25" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prize-pool">Prize Pool (coins)</label>
+                            <input type="number" id="prize-pool" min="0" value="500" required>
+                            <small>Set the total prize pool for this tournament</small>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="max-players">Max Players</label>
+                            <select id="max-players" required>
+                                <option value="50">50 Players</option>
+                                <option value="100" selected>100 Players</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="match-time">Match Time</label>
+                            <input type="datetime-local" id="match-time" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="match-rules">Additional Rules (Optional)</label>
+                        <textarea id="match-rules" rows="3" placeholder="Specify any additional rules for the match..."></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Create Room Match</button>
+                        <p class="form-note">Created matches will appear in the <a href="upcoming-tournaments.html">Upcoming Tournaments</a> section</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Match Options Modal -->
+    <div id="match-options-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="match-options-title">PUBG Mobile</h2>
+            <div class="match-options">
+                <div class="option-card" onclick="window.location.href='join-match.html'">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <h3>Join Match</h3>
+                    <p>Enter room ID and password to join an existing match</p>
+                </div>
+                <div class="option-card" onclick="scrollToCreateMatch()">
+                    <i class="fas fa-plus-circle"></i>
+                    <h3>Create Match</h3>
+                    <p>Set up your own custom room match</p>
+                </div>
+                <div class="option-card" onclick="window.location.href='tournaments.html'">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Tournaments</h3>
+                    <p>Join official tournaments with bigger prize pools</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Join Match Modal -->
+    <div id="join-match-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Join Room Match</h2>
+            <form id="join-match-form">
+                <div class="form-group">
+                    <label for="room-id">Room ID</label>
+                    <input type="text" id="room-id" required>
+                </div>
+                <div class="form-group">
+                    <label for="room-password">Room Password</label>
+                    <input type="text" id="room-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="player-name">In-Game Name</label>
+                    <input type="text" id="player-name" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Join Match</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>GameZone</h2>
+                    <p>The ultimate gaming experience</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#games">Games</a></li>
+                        
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p>Email: support@gamezone.com</p>
+                    <p>Phone: +91 8318939058</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GameZone. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- At the bottom of your file, replace the script tags with these: -->
+    <script src="common.js"></script>
+    <script src="auth.js"></script>
+    <script src="esports.js"></script>
+</body>
+</html>

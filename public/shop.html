@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coinzo - Shop</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Coinzo</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="games.html">Games</a></li>
+                    <li><a href="live-games.html">Live Games</a></li>
+                    <li><a href="esports.html">Esports</a></li>
+                    <li><a href="shop.html" class="active">Shop</a></li>
+                    <li><a href="inventory.html">Inventory</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <!-- Updated user actions to match home page -->
+            <div class="user-actions">
+                <div id="user-info" class="hidden">
+                    <span id="username-display"></span>
+                    <span id="coins-display"><i class="fas fa-coins"></i> <span id="coins-amount">1000</span></span>
+                </div>
+                <button id="login-btn" class="btn">Login</button>
+                <button id="register-btn" class="btn btn-primary">Registration</button>
+                <button id="logout-btn" class="btn hidden">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Spend Your Coins on Amazing Rewards</h2>
+                <p>Use your hard-earned coins to purchase exclusive items, game upgrades, and more!</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="shop-section">
+        <div class="container">
+            <div class="shop-header">
+                <h2>Coinzo Shop</h2>
+                <p>Browse our collection of digital items, game upgrades, and exclusive merchandise</p>
+                <div class="shop-actions">
+                    <a href="inventory.html" class="btn btn-secondary">View My Inventory</a>
+                </div>
+            </div>
+
+            <!-- Admin-only section for adding products -->
+            <div id="admin-controls" class="admin-only hidden">
+                <!-- Add this button somewhere in your shop page, perhaps near the top or after the category filters -->
+                <!-- Add this after the category buttons section -->
+                <div class="admin-controls">
+                    <button id="add-product-btn" class="btn btn-primary">Add New Product</button>
+                </div>
+
+                <!-- Add this modal at the end of your body tag -->
+                <!-- Replace the existing add-product-modal with this improved version -->
+                <!-- Here's the fixed add-product-modal section -->
+                <div id="add-product-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h2>Add New Product</h2>
+                        <form id="add-product-form">
+                            <div class="form-group">
+                                <label for="product-name">Product Name</label>
+                                <input type="text" id="product-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="product-description">Description</label>
+                                <textarea id="product-description" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="product-category">Category</label>
+                                <select id="product-category" required>
+                                    <option value="game-items">Game Items</option>
+                                    <option value="avatars">Avatars</option>
+                                    <option value="boosters">Boosters</option>
+                                    <option value="merchandise">Merchandise</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="product-price">Price (Coins)</label>
+                                <input type="number" id="product-price" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="product-image">Product Image</label>
+                                <input type="file" id="product-image" accept="image/*" required>
+                                <div id="image-preview" class="image-preview"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="product-badge">Badge (Optional)</label>
+                                <select id="product-badge">
+                                    <option value="">None</option>
+                                    <option value="badge-new">New</option>
+                                    <option value="badge-popular">Popular</option>
+                                    <option value="badge-sale">Sale</option>
+                                </select>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Add Product</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="shop-categories">
+                <div class="shop-category active" data-category="all">All Items</div>
+                <div class="shop-category" data-category="game-items">Game Items</div>
+                <div class="shop-category" data-category="avatars">Avatars</div>
+                <div class="shop-category" data-category="boosters">Boosters</div>
+                <div class="shop-category" data-category="merchandise">Merchandise</div>
+            </div>
+
+            <div class="products-grid">
+                <!-- Game Items -->
+                <div class="product-card" data-category="game-items">
+                    <span class="product-badge badge-new">New</span>
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/300x200?text=Premium+Dice" alt="Premium Dice">
+                    </div>
+                    <div class="product-info">
+                        <h3>Premium Dice Set</h3>
+                        <p>Exclusive dice set for Ludo and other board games. Increases your luck by 10%!</p>
+                        <div class="product-price">
+                            <i class="fas fa-coins"></i> 200
+                        </div>
+                        <button class="btn-buy" data-product-id="1" data-product-name="Premium Dice Set" data-product-price="200" data-product-image="https://via.placeholder.com/300x200?text=Premium+Dice">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="game-items">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/300x200?text=Golden+Cue" alt="Golden Cue">
+                    </div>
+                    <div class="product-info">
+                        <h3>Golden Cue Stick</h3>
+                        <p>Precision-engineered golden cue stick for Pool. Improves accuracy by 15%.</p>
+                        <div class="product-price">
+                            <i class="fas fa-coins"></i> 350
+                        </div>
+                        <button class="btn-buy" data-product-id="2" data-product-name="Golden Cue Stick" data-product-price="350" data-product-image="https://via.placeholder.com/300x200?text=Golden+Cue">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Avatars -->
+                <div class="product-card" data-category="avatars">
+                    <span class="product-badge badge-popular">Popular</span>
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/300x200?text=Pro+Gamer+Avatar" alt="Pro Gamer Avatar">
+                    </div>
+                    <div class="product-info">
+                        <h3>Pro Gamer Avatar</h3>
+                        <p>Show off your gaming skills with this exclusive pro gamer profile picture.</p>
+                        <div class="product-price">
+                            <i class="fas fa-coins"></i> 150
+                        </div>
+                        <button class="btn-buy" data-product-id="3" data-product-name="Pro Gamer Avatar" data-product-price="150" data-product-image="https://via.placeholder.com/300x200?text=Pro+Gamer+Avatar">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="avatars">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/300x200?text=VIP+Avatar" alt="VIP Avatar">
+                    </div>
+                    <div class="product-info">
+                        <h3>VIP Status Avatar</h3>
+                        <p>Exclusive avatar that shows your VIP status to other players.</p>
+                        <div class="product-price">
+                            <i class="fas fa-coins"></i> 500
+                        </div>
+                        <button class="btn-buy" data-product-id="4" data-product-name="VIP Status Avatar" data-product-price="500" data-product-image="https://via.placeholder.com/300x200?text=VIP+Avatar">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Boosters -->
+                <div class="product-card" data-category="boosters">
+                    <span class="product-badge badge-sale">Sale</span>
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/300x200?text=Coin+Doubler" alt="Coin Doubler">
+                    </div>
+                    <div class="product-info">
+                        <h3>Coin Doubler (24h)</h3>
+                        <p>Double all coin earnings from games for 24 hours.</p>
+                        <div class="product-price">
+                            <i class="fas fa-coins"></i> 300
+                        </div>
+                        <button class="btn-buy" data-product-id="5" data-product-name="Coin Doubler (24h)" data-product-price="300" data-product-image="https://via.placeholder.com/300x200?text=Coin+Doubler">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="boosters">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/300x200?text=Lucky+Charm" alt="Lucky Charm">
+                    </div>
+                    <div class="product-info">
+                        <h3>Lucky Charm</h3>
+                        <p>Increases your chances of winning by 5% for 12 hours.</p>
+                        <div class="product-price">
+                            <i class="fas fa-coins"></i> 250
+                        </div>
+                        <button class="btn-buy" data-product-id="6" data-product-name="Lucky Charm" data-product-price="250" data-product-image="https://via.placeholder.com/300x200?text=Lucky+Charm">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Merchandise -->
+                <div class="product-card" data-category="merchandise">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/300x200?text=Coinzo+T-Shirt" alt="Coinzo T-Shirt">
+                    </div>
+                    <div class="product-info">
+                        <h3>Coinzo T-Shirt</h3>
+                        <p>High-quality gaming t-shirt with the Coinzo logo.</p>
+                        <div class="product-price">
+                            <i class="fas fa-coins"></i> 800
+                        </div>
+                        <button class="btn-buy" data-product-id="7" data-product-name="Coinzo T-Shirt" data-product-price="800" data-product-image="https://via.placeholder.com/300x200?text=Coinzo+T-Shirt">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="merchandise">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/300x200?text=Gaming+Mug" alt="Gaming Mug">
+                    </div>
+                    <div class="product-info">
+                        <h3>Gaming Mug</h3>
+                        <p>Ceramic mug with cool gaming design. Perfect for your gaming sessions.</p>
+                        <div class="product-price">
+                            <i class="fas fa-coins"></i> 400
+                        </div>
+                        <button class="btn-buy" data-product-id="8" data-product-name="Gaming Mug" data-product-price="400" data-product-image="https://via.placeholder.com/300x200?text=Gaming+Mug">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Additional Game Items -->
+                <div class="product-card" data-category="game-items">
+                    <span class="product-badge badge-new">New</span>
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/300x200?text=Lucky+Cards" alt="Lucky Cards">
+                    </div>
+                    <div class="product-info">
+                        <h3>Lucky Cards Pack</h3>
+                        <p>Special deck of cards that gives you better odds in card games. Limited edition!</p>
+                        <div class="product-price">
+                            <i class="fas fa-coins"></i> 275
+                        </div>
+                        <button class="btn-buy" data-product-id="9" data-product-name="Lucky Cards Pack" data-product-price="275" data-product-image="https://via.placeholder.com/300x200?text=Lucky+Cards">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="game-items">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/300x200?text=VIP+Table" alt="VIP Table">
+                    </div>
+                    <div class="product-info">
+                        <h3>VIP Game Table</h3>
+                        <p>Unlock exclusive VIP tables in all games with higher stakes and rewards.</p>
+                        <div class="product-price">
+                            <i class="fas fa-coins"></i> 600
+                        </div>
+                        <button class="btn-buy" data-product-id="10" data-product-name="VIP Game Table" data-product-price="600" data-product-image="https://via.placeholder.com/300x200?text=VIP+Table">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Additional Avatars -->
+                <div class="product-card" data-category="avatars">
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/300x200?text=Legendary+Avatar" alt="Legendary Avatar">
+                    </div>
+                    <div class="product-info">
+                        <h3>Legendary Player Avatar</h3>
+                        <p>Rare animated avatar that shows your legendary status to other players.</p>
+                        <div class="product-price">
+                            <i class="fas fa-coins"></i> 750
+                        </div>
+                        <button class="btn-buy" data-product-id="11" data-product-name="Legendary Player Avatar" data-product-price="750" data-product-image="https://via.placeholder.com/300x200?text=Legendary+Avatar">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Additional Boosters -->
+                <div class="product-card" data-category="boosters">
+                    <span class="product-badge badge-popular">Popular</span>
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/300x200?text=XP+Booster" alt="XP Booster">
+                    </div>
+                    <div class="product-info">
+                        <h3>XP Booster (48h)</h3>
+                        <p>Earn double XP in all games for 48 hours. Level up faster!</p>
+                        <div class="product-price">
+                            <i class="fas fa-coins"></i> 450
+                        </div>
+                        <button class="btn-buy" data-product-id="12" data-product-name="XP Booster (48h)" data-product-price="450" data-product-image="https://via.placeholder.com/300x200?text=XP+Booster">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Additional Merchandise -->
+                <div class="product-card" data-category="merchandise">
+                    <span class="product-badge badge-sale">Sale</span>
+                    <div class="product-image">
+                        <img src="https://via.placeholder.com/300x200?text=Gaming+Cap" alt="Gaming Cap">
+                    </div>
+                    <div class="product-info">
+                        <h3>Coinzo Gaming Cap</h3>
+                        <p>Stylish cap with embroidered Coinzo logo. Perfect for gamers!</p>
+                        <div class="product-price">
+                            <i class="fas fa-coins"></i> 350
+                        </div>
+                        <button class="btn-buy" data-product-id="13" data-product-name="Coinzo Gaming Cap" data-product-price="350" data-product-image="https://via.placeholder.com/300x200?text=Gaming+Cap">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Purchase Modal -->
+    <div id="purchase-modal" class="modal purchase-modal">
+        <!-- Purchase modal content will be dynamically generated -->
+    </div>
+
+    <!-- Add Auth Modals -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <p class="form-switch">Don't have an account? <a href="#" id="switch-to-register">Register</a></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Register</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-username">Username</label>
+                    <input type="text" id="register-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm-password">Confirm Password</label>
+                    <input type="password" id="register-confirm-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Register</button>
+                <p class="form-switch">Already have an account? <a href="#" id="switch-to-login">Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <!-- Footer content remains unchanged -->
+    </footer>
+
+    <!-- Make sure auth.js is loaded before app.js and shop.js -->
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+    <script src="shop.js"></script>
+</body>
+</html>

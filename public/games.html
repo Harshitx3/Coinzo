@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coinzo - All Games</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>GameZone</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="games.html" class="active">Games</a></li>
+                    <li><a href="live-games.html">Live Games</a></li>
+                    <li><a href="esports.html">Esports</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <div id="user-info" class="hidden">
+                    <span id="username-display"></span>
+                    <span id="coins-display"><i class="fas fa-coins"></i> <span id="coins-amount">1000</span></span>
+                </div>
+                <button id="login-btn" class="btn">Login</button>
+                <button id="register-btn" class="btn btn-primary">Registration</button>
+                <button id="logout-btn" class="btn hidden">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="games-section">
+        <div class="container">
+            <h1>All Games</h1>
+            <p class="section-description">Browse our collection of exciting games and start playing!</p>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Games</button>
+                <button class="filter-btn" data-filter="arcade">Arcade</button>
+                <button class="filter-btn" data-filter="puzzle">Puzzle</button>
+                <button class="filter-btn" data-filter="board">Board Games</button>
+                <button class="filter-btn" data-filter="sports">Sports</button>
+            </div>
+            
+            <div id="games-grid" class="games-grid">
+                <!-- Ludo Game -->
+                <div class="game-card" data-category="board">
+                    <div class="game-image">
+                        <img src="loduuu.png" alt="Ludo" style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
+                        <div class="game-category">Board Game</div>
+                    </div>
+                    <div class="game-info">
+                        <h3>Ludo</h3>
+                        <div class="game-meta">
+                            
+                        </div>
+                        <button class="btn btn-play" onclick="window.location.href='betting.html?game=Ludo&img=loduuu.png'">Play Now</button>
+                    </div>
+                </div>
+                
+                <!-- Snake and Ladder Game -->
+                <div class="game-card" data-category="board">
+                    <div class="game-image">
+                        <img src="766.png" alt="Snake and Ladder" style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
+                        <div class="game-category">Board Game</div>
+                    </div>
+                    <div class="game-info">
+                        <h3>Snake & Ladder</h3>
+                        <div class="game-meta">
+                            
+                        </div>
+                        <button class="btn btn-play" onclick="window.location.href='betting.html?game=Snake%20%26%20Ladder&img=766.png'">Play Now</button>
+                    </div>
+                </div>
+                
+                <!-- Pool Game -->
+                <div class="game-card" data-category="sports">
+                    <div class="game-image">
+                        <img src="1234567890.png" alt="Pool" style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
+                        <div class="game-category">Sports</div>
+                    </div>
+                    <div class="game-info">
+                        <h3>Pool</h3>
+                        <div class="game-meta">
+                          
+                        </div>
+                        <button class="btn btn-play" onclick="window.location.href='betting.html?game=Pool&img=1234567890.png'">Play Now</button>
+                    </div>
+                </div>
+                
+                <!-- Carrom Game -->
+                <div class="game-card" data-category="board">
+                    <div class="game-image">
+                        <img src="carrommm.png" alt="Carrom" style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
+                        <div class="game-category">Board Game</div>
+                    </div>
+                    <div class="game-info">
+                        <h3>Carrom</h3>
+                        <div class="game-meta">
+                            
+                        </div>
+                        <button class="btn btn-play" onclick="window.location.href='betting.html?game=Carrom&img=carrommm.png'">Play Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Modal -->
+    <div id="game-modal" class="modal">
+        <div class="modal-content game-modal-content">
+            <span class="close">&times;</span>
+            <h2 id="game-title">Game Title</h2>
+            
+            <!-- Betting Page -->
+            <div id="betting-page" class="betting-page">
+                <h3>Place Your Bet</h3>
+                <div class="bet-options">
+                    <button class="bet-option-btn" data-amount="10">10 Coins</button>
+                    <button class="bet-option-btn" data-amount="50">50 Coins</button>
+                    <button class="bet-option-btn" data-amount="100">100 Coins</button>
+                    <button class="bet-option-btn" data-amount="500">500 Coins</button>
+                </div>
+                
+                <div class="custom-bet">
+                    <label for="bet-amount">Custom amount:</label>
+                    <input type="number" id="bet-amount" min="10" value="10">
+                </div>
+                
+                <div class="bet-info">
+                    <p>Your current balance: <span id="current-balance"><i class="fas fa-coins"></i> <span id="balance-amount">1000</span></span></p>
+                    <p>Potential winnings: <span id="potential-winnings">20 coins</span></p>
+                </div>
+                
+                <button id="confirm-bet-btn" class="btn btn-primary">Place Bet & Play</button>
+                <button id="cancel-bet-btn" class="btn">Cancel</button>
+            </div>
+            
+            <div id="game-container"></div>
+            <div id="game-controls">
+                <button id="start-game" class="btn btn-primary">Start Game</button>
+                <div id="game-score" class="hidden">
+                    <p>Score: <span id="score-value">0</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modals -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <p class="form-switch">Don't have an account? <a href="#" id="switch-to-register">Register</a></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Register</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-username">Username</label>
+                    <input type="text" id="register-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm-password">Confirm Password</label>
+                    <input type="password" id="register-confirm-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Register</button>
+                <p class="form-switch">Already have an account? <a href="#" id="switch-to-login">Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>GameZone</h2>
+                    <p>The ultimate gaming experience</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="games.html">Games</a></li>
+                        
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p>Email: support@gamezone.com</p>
+                    <p>Phone: +91 8318939058</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GameZone. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="games.js"></script>
+</body>
+</html>

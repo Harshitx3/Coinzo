@@ -1,0 +1,209 @@
+/* Carrom Game Specific Styles */
+.game-hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('carrommm.png');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 60px 0;
+    text-align: center;
+}
+
+.game-hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.game-layout {
+    display: flex;
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.game-main {
+    flex: 2;
+}
+
+.game-sidebar {
+    flex: 1;
+}
+
+.carrom-board-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    aspect-ratio: 1/1;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+#carrom-board {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.striker {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid #333;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+    display: none;
+}
+
+.coins-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.coin {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.coin.black {
+    background: #333;
+}
+
+.coin.white {
+    background: #f5f5f5;
+}
+
+.coin.red {
+    background: #e74c3c;
+}
+
+.game-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.betting-panel, .game-stats, .game-history {
+    background: #f9f9f9;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.difficulty-options {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.difficulty-btn {
+    padding: 10px 15px;
+    border: 2px solid #ddd;
+    background: #f5f5f5;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.difficulty-btn.selected {
+    border-color: #4CAF50;
+    background: rgba(76, 175, 80, 0.1);
+    font-weight: bold;
+}
+
+.bet-summary {
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 5px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.history-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.history-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+}
+
+.history-item.win {
+    border-left: 3px solid #4CAF50;
+}
+
+.history-item.loss {
+    border-left: 3px solid #F44336;
+}
+
+.result-content {
+    text-align: center;
+    padding: 30px;
+}
+
+.result-win {
+    color: #4CAF50;
+}
+
+.result-loss {
+    color: #F44336;
+}
+
+.result-amount {
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 5px;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.notification.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+@media (max-width: 992px) {
+    .game-layout {
+        flex-direction: column;
+    }
+    
+    .game-main, .game-sidebar {
+        width: 100%;
+    }
+}
